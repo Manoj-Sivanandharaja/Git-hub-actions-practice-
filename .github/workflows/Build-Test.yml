@@ -41,6 +41,7 @@ jobs:
                   host: ${{ secrets.HOST_IP }}
                   username: Ec2-user
                   key: ${{ secrets.SERVER_SSH_KEY }}
+                  port: 22
                   script: |
                       docker pull ${{ vars.DOCKER_USERNAME }}/my-app:latest
-                      docker run -d --name my-app -p 80:80 ${{ vars.DOCKER_USERNAME }}/my-app:latest
+                      docker run -d --name my-app -p 80:5000 ${{ vars.DOCKER_USERNAME }}/my-app:latest
