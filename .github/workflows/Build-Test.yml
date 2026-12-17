@@ -22,4 +22,9 @@ jobs:
             - name: Run tests
               run: |
                   python -m pytest
-                  
+            - name: Docker image build and push
+              uses: docker/build-push-action@v5
+              with:
+                  context: .
+                  push: true
+                  tags: your-dockerhub-username/your-image-name:latest
