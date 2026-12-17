@@ -39,9 +39,9 @@ jobs:
               uses: appleboy/ssh-action@v1
               with:
                   host: ${{ secrets.HOST }}
-                  username: ubuntu
+                  username: ec2-user
                   key: ${{ secrets.KEY }}
                   port: 22
                   script: |
                       docker pull ${{ vars.DOCKER_USERNAME }}/my-app:latest
-                      docker run -d --name my-app -p 80:80 ${{ vars.DOCKER_USERNAME }}/my-app:latest
+                      docker run -d --name my-app -p 80:5000 ${{ vars.DOCKER_USERNAME }}/my-app:latest
