@@ -1,31 +1,21 @@
-from flask import Flask, jsonify, request
+message = "WELCOME!"
 
-app = Flask(__name__)
+heart = []
+for y in range(15, -15, -1):
+    row = ""
+    for x in range(-30, 30):
+        formula = ((x * 0.04) ** 2 + (y * 0.1) ** 2 - 1) ** 3 - (x * 0.04) ** 2 * (y * 0.1) ** 3
+        row += "*" if formula <= 0 else " "
+    heart.append(row)
 
-# Simple in-memory store for practice
-ITEMS = [{"id": 1, "name": "api-gateway", "status": "healthy"}]
+mid_row = len(heart) // 2 - 2
+start_col = (len(heart[mid_row]) - len(message)) // 2
+heart[mid_row] = (
+    heart[mid_row][:start_col]
+    + message
+    + heart[mid_row][start_col + len(message):]
+)
 
-
-@app.get("/health")
-def health():
-    return jsonify({"status": "ok"}), 200
-
-
-@app.get("/services")
-def list_services():
-    return jsonify({"services": ITEMS, "count": len(ITEMS)}), 200
-
-
-@app.post("/services")
-def add_service():
-    data = request.get_json(silent=True) or {}
-    name = data.get("name", "").strip()
-    if not name:
-        return jsonify({"error": "name is required"}), 400
-    item = {"id": len(ITEMS) + 1, "name": name, "status": data.get("status", "healthy")}
-    ITEMS.append(item)
-    return jsonify(item), 201
-
-
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)
+# Print in red (supported in VS Code's terminal)
+for line in heart:
+    print(f"\033[91m{line}\033[0m")
